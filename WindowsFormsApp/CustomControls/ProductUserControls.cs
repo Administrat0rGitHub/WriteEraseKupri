@@ -44,7 +44,7 @@ namespace WindowsFormsApp.CustomControls
 
         private void panel1_Click(object sender, EventArgs e)
         {
-            CreateUpdateForm createUpdateForm = new CreateUpdateForm(_product);
+            CreateF createUpdateForm = new CreateF(_product);
              DialogResult saved = createUpdateForm.ShowDialog();
             if (saved == DialogResult.OK)
             {

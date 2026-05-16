@@ -38,9 +38,7 @@ namespace WindowsFormsApp.Models
 
         public int SupplierId { get; set; }
 
-        [Required]
-        [StringLength(150)]
-        public string Category { get; set; }
+        public int Category { get; set; }
 
         public int RealDiscount { get; set; }
 
@@ -53,11 +51,18 @@ namespace WindowsFormsApp.Models
         [StringLength(150)]
         public string Photo { get; set; }
 
+        public virtual Categories Categories { get; set; }
+
         public virtual Manufacturer Manufacturer { get; set; }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
 
         public virtual Supplier Supplier { get; set; }
+
+        internal bool isNew()
+        {
+            return IdProduct < 1;
+        }
     }
 }

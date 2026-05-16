@@ -69,11 +69,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AppForms\CreateUpdateForm.cs">
+    <Compile Include="AppForms\CreateF.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="AppForms\CreateUpdateForm.Designer.cs">
-      <DependentUpon>CreateUpdateForm.cs</DependentUpon>
+    <Compile Include="AppForms\CreateF.Designer.cs">
+      <DependentUpon>CreateF.cs</DependentUpon>
     </Compile>
     <Compile Include="AppForms\LoginForm.cs">
       <SubType>Form</SubType>
@@ -93,6 +93,7 @@
     <Compile Include="CustomControls\ProductUserControls.Designer.cs">
       <DependentUpon>ProductUserControls.cs</DependentUpon>
     </Compile>
+    <Compile Include="Models\Categories.cs" />
     <Compile Include="Models\ContextDB.cs" />
     <Compile Include="Models\Manufacturer.cs" />
     <Compile Include="Models\Order.cs" />
@@ -100,6 +101,7 @@
     <Compile Include="Models\Pos.cs" />
     <Compile Include="Models\Product.cs" />
     <Compile Include="Models\Supplier.cs" />
+    <Compile Include="Models\sysdiagrams.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -108,8 +110,13 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>WriteEraseDataSet.xsd</DependentUpon>
     </Compile>
-    <EmbeddedResource Include="AppForms\CreateUpdateForm.resx">
-      <DependentUpon>CreateUpdateForm.cs</DependentUpon>
+    <Compile Include="WriteEraseDataSet1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>WriteEraseDataSet1.xsd</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="AppForms\CreateF.resx">
+      <DependentUpon>CreateF.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="AppForms\LoginForm.resx">
       <DependentUpon>LoginForm.cs</DependentUpon>
@@ -149,6 +156,17 @@
     </None>
     <None Include="WriteEraseDataSet.xss">
       <DependentUpon>WriteEraseDataSet.xsd</DependentUpon>
+    </None>
+    <None Include="WriteEraseDataSet1.xsc">
+      <DependentUpon>WriteEraseDataSet1.xsd</DependentUpon>
+    </None>
+    <None Include="WriteEraseDataSet1.xsd">
+      <Generator>MSDataSetGenerator</Generator>
+      <LastGenOutput>WriteEraseDataSet1.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="WriteEraseDataSet1.xss">
+      <DependentUpon>WriteEraseDataSet1.xsd</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>

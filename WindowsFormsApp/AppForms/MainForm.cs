@@ -45,7 +45,7 @@ namespace WindowsFormsApp.AppForms
 
             if (!string.IsNullOrWhiteSpace(searhTextBox.Text))
             {
-                productsIQueryable = productsIQueryable.Where(p => p.Category.ToLower().Contains(searhTextBox.Text.ToLower()) ||
+                productsIQueryable = productsIQueryable.Where(p => p.Categories.CategoryName.ToLower().Contains(searhTextBox.Text.ToLower()) ||
                 p.Supplier.SupplierName.ToLower().Contains(searhTextBox.Text.ToLower()) ||
                 p.ProductName.ToLower().Contains(searhTextBox.Text.ToLower()) ||
                 p.Description.Contains(searhTextBox.Text.ToLower()) ||
@@ -105,6 +105,12 @@ namespace WindowsFormsApp.AppForms
         private void filterComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             RefreshProduct();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            CreateF createUpdateForm = new CreateF();
+            createUpdateForm.Show();
         }
     }
 }

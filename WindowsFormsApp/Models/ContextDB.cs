@@ -12,16 +12,24 @@ namespace WindowsFormsApp.Models
         {
         }
 
+        public virtual DbSet<Categories> Categories { get; set; }
         public virtual DbSet<Manufacturer> Manufacturer { get; set; }
         public virtual DbSet<Order> Order { get; set; }
         public virtual DbSet<OrderProduct> OrderProduct { get; set; }
         public virtual DbSet<Pos> Pos { get; set; }
         public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
+        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<User> User { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Categories>()
+                .HasMany(e => e.Product)
+                .WithRequired(e => e.Categories)
+                .HasForeignKey(e => e.Category)
+                .WillCascadeOnDelete(false);
+
             modelBuilder.Entity<Manufacturer>()
                 .HasMany(e => e.Product)
                 .WithRequired(e => e.Manufacturer)

@@ -1,6 +1,6 @@
 ﻿namespace WindowsFormsApp.AppForms
 {
-    partial class CreateUpdateForm
+    partial class CreateF
     {
         /// <summary>
         /// Required designer variable.
@@ -29,10 +29,11 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateUpdateForm));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CreateF));
             System.Windows.Forms.Label skuLabel;
             System.Windows.Forms.Label productNameLabel;
             System.Windows.Forms.Label unitOfMeasurementLabel;
+            System.Windows.Forms.Label priceLabel;
             System.Windows.Forms.Label maxDiscountLabel;
             System.Windows.Forms.Label manufacturerIdLabel;
             System.Windows.Forms.Label supplierIdLabel;
@@ -41,11 +42,10 @@
             System.Windows.Forms.Label stockLabel;
             System.Windows.Forms.Label descriptionLabel;
             System.Windows.Forms.Label photoLabel;
-            System.Windows.Forms.Label priceLabel;
-            this.writeEraseDataSet = new WindowsFormsApp.WriteEraseDataSet();
+            this.writeEraseDataSet1 = new WindowsFormsApp.WriteEraseDataSet1();
             this.productBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.productTableAdapter = new WindowsFormsApp.WriteEraseDataSetTableAdapters.ProductTableAdapter();
-            this.tableAdapterManager = new WindowsFormsApp.WriteEraseDataSetTableAdapters.TableAdapterManager();
+            this.productTableAdapter = new WindowsFormsApp.WriteEraseDataSet1TableAdapters.ProductTableAdapter();
+            this.tableAdapterManager = new WindowsFormsApp.WriteEraseDataSet1TableAdapters.TableAdapterManager();
             this.productBindingNavigator = new System.Windows.Forms.BindingNavigator(this.components);
             this.bindingNavigatorMoveFirstItem = new System.Windows.Forms.ToolStripButton();
             this.bindingNavigatorMovePreviousItem = new System.Windows.Forms.ToolStripButton();
@@ -62,6 +62,7 @@
             this.skuTextBox = new System.Windows.Forms.TextBox();
             this.productNameTextBox = new System.Windows.Forms.TextBox();
             this.unitOfMeasurementTextBox = new System.Windows.Forms.TextBox();
+            this.priceNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.maxDiscountNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.manufacturerIdComboBox = new System.Windows.Forms.ComboBox();
             this.supplierIdComboBox = new System.Windows.Forms.ComboBox();
@@ -70,14 +71,16 @@
             this.stockNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.descriptionTextBox = new System.Windows.Forms.TextBox();
             this.photoTextBox = new System.Windows.Forms.TextBox();
-            this.priceNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.manufacturerBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.manufacturerTableAdapter = new WindowsFormsApp.WriteEraseDataSetTableAdapters.ManufacturerTableAdapter();
+            this.manufacturerTableAdapter = new WindowsFormsApp.WriteEraseDataSet1TableAdapters.ManufacturerTableAdapter();
             this.supplierBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.supplierTableAdapter = new WindowsFormsApp.WriteEraseDataSetTableAdapters.SupplierTableAdapter();
+            this.supplierTableAdapter = new WindowsFormsApp.WriteEraseDataSet1TableAdapters.SupplierTableAdapter();
+            this.categoriesBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.categoriesTableAdapter = new WindowsFormsApp.WriteEraseDataSet1TableAdapters.CategoriesTableAdapter();
             skuLabel = new System.Windows.Forms.Label();
             productNameLabel = new System.Windows.Forms.Label();
             unitOfMeasurementLabel = new System.Windows.Forms.Label();
+            priceLabel = new System.Windows.Forms.Label();
             maxDiscountLabel = new System.Windows.Forms.Label();
             manufacturerIdLabel = new System.Windows.Forms.Label();
             supplierIdLabel = new System.Windows.Forms.Label();
@@ -86,28 +89,28 @@
             stockLabel = new System.Windows.Forms.Label();
             descriptionLabel = new System.Windows.Forms.Label();
             photoLabel = new System.Windows.Forms.Label();
-            priceLabel = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.writeEraseDataSet)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.writeEraseDataSet1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.productBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.productBindingNavigator)).BeginInit();
             this.productBindingNavigator.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.priceNumericUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.maxDiscountNumericUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.realDiscountNumericUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.stockNumericUpDown)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.priceNumericUpDown)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.manufacturerBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.supplierBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.categoriesBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
-            // writeEraseDataSet
+            // writeEraseDataSet1
             // 
-            this.writeEraseDataSet.DataSetName = "WriteEraseDataSet";
-            this.writeEraseDataSet.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
+            this.writeEraseDataSet1.DataSetName = "WriteEraseDataSet1";
+            this.writeEraseDataSet1.SchemaSerializationMode = System.Data.SchemaSerializationMode.IncludeSchema;
             // 
             // productBindingSource
             // 
             this.productBindingSource.DataMember = "Product";
-            this.productBindingSource.DataSource = this.writeEraseDataSet;
+            this.productBindingSource.DataSource = this.writeEraseDataSet1;
             // 
             // productTableAdapter
             // 
@@ -116,13 +119,14 @@
             // tableAdapterManager
             // 
             this.tableAdapterManager.BackupDataSetBeforeUpdate = false;
+            this.tableAdapterManager.CategoriesTableAdapter = this.categoriesTableAdapter;
             this.tableAdapterManager.ManufacturerTableAdapter = this.manufacturerTableAdapter;
             this.tableAdapterManager.OrderProductTableAdapter = null;
             this.tableAdapterManager.OrderTableAdapter = null;
             this.tableAdapterManager.PosTableAdapter = null;
             this.tableAdapterManager.ProductTableAdapter = this.productTableAdapter;
             this.tableAdapterManager.SupplierTableAdapter = this.supplierTableAdapter;
-            this.tableAdapterManager.UpdateOrder = WindowsFormsApp.WriteEraseDataSetTableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
+            this.tableAdapterManager.UpdateOrder = WindowsFormsApp.WriteEraseDataSet1TableAdapters.TableAdapterManager.UpdateOrderOption.InsertUpdateDelete;
             this.tableAdapterManager.UserTableAdapter = null;
             // 
             // productBindingNavigator
@@ -252,7 +256,7 @@
             // skuLabel
             // 
             skuLabel.AutoSize = true;
-            skuLabel.Location = new System.Drawing.Point(263, 67);
+            skuLabel.Location = new System.Drawing.Point(309, 82);
             skuLabel.Name = "skuLabel";
             skuLabel.Size = new System.Drawing.Size(29, 13);
             skuLabel.TabIndex = 1;
@@ -261,7 +265,7 @@
             // skuTextBox
             // 
             this.skuTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "Sku", true));
-            this.skuTextBox.Location = new System.Drawing.Point(379, 64);
+            this.skuTextBox.Location = new System.Drawing.Point(425, 79);
             this.skuTextBox.Name = "skuTextBox";
             this.skuTextBox.Size = new System.Drawing.Size(121, 20);
             this.skuTextBox.TabIndex = 2;
@@ -269,7 +273,7 @@
             // productNameLabel
             // 
             productNameLabel.AutoSize = true;
-            productNameLabel.Location = new System.Drawing.Point(263, 93);
+            productNameLabel.Location = new System.Drawing.Point(309, 108);
             productNameLabel.Name = "productNameLabel";
             productNameLabel.Size = new System.Drawing.Size(78, 13);
             productNameLabel.TabIndex = 3;
@@ -278,7 +282,7 @@
             // productNameTextBox
             // 
             this.productNameTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "ProductName", true));
-            this.productNameTextBox.Location = new System.Drawing.Point(379, 90);
+            this.productNameTextBox.Location = new System.Drawing.Point(425, 105);
             this.productNameTextBox.Name = "productNameTextBox";
             this.productNameTextBox.Size = new System.Drawing.Size(121, 20);
             this.productNameTextBox.TabIndex = 4;
@@ -286,7 +290,7 @@
             // unitOfMeasurementLabel
             // 
             unitOfMeasurementLabel.AutoSize = true;
-            unitOfMeasurementLabel.Location = new System.Drawing.Point(263, 119);
+            unitOfMeasurementLabel.Location = new System.Drawing.Point(309, 134);
             unitOfMeasurementLabel.Name = "unitOfMeasurementLabel";
             unitOfMeasurementLabel.Size = new System.Drawing.Size(110, 13);
             unitOfMeasurementLabel.TabIndex = 5;
@@ -295,15 +299,32 @@
             // unitOfMeasurementTextBox
             // 
             this.unitOfMeasurementTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "UnitOfMeasurement", true));
-            this.unitOfMeasurementTextBox.Location = new System.Drawing.Point(379, 116);
+            this.unitOfMeasurementTextBox.Location = new System.Drawing.Point(425, 131);
             this.unitOfMeasurementTextBox.Name = "unitOfMeasurementTextBox";
             this.unitOfMeasurementTextBox.Size = new System.Drawing.Size(121, 20);
             this.unitOfMeasurementTextBox.TabIndex = 6;
             // 
+            // priceLabel
+            // 
+            priceLabel.AutoSize = true;
+            priceLabel.Location = new System.Drawing.Point(309, 157);
+            priceLabel.Name = "priceLabel";
+            priceLabel.Size = new System.Drawing.Size(34, 13);
+            priceLabel.TabIndex = 7;
+            priceLabel.Text = "Price:";
+            // 
+            // priceNumericUpDown
+            // 
+            this.priceNumericUpDown.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.productBindingSource, "Price", true));
+            this.priceNumericUpDown.Location = new System.Drawing.Point(425, 157);
+            this.priceNumericUpDown.Name = "priceNumericUpDown";
+            this.priceNumericUpDown.Size = new System.Drawing.Size(121, 20);
+            this.priceNumericUpDown.TabIndex = 8;
+            // 
             // maxDiscountLabel
             // 
             maxDiscountLabel.AutoSize = true;
-            maxDiscountLabel.Location = new System.Drawing.Point(263, 168);
+            maxDiscountLabel.Location = new System.Drawing.Point(309, 183);
             maxDiscountLabel.Name = "maxDiscountLabel";
             maxDiscountLabel.Size = new System.Drawing.Size(75, 13);
             maxDiscountLabel.TabIndex = 9;
@@ -312,7 +333,7 @@
             // maxDiscountNumericUpDown
             // 
             this.maxDiscountNumericUpDown.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.productBindingSource, "MaxDiscount", true));
-            this.maxDiscountNumericUpDown.Location = new System.Drawing.Point(379, 168);
+            this.maxDiscountNumericUpDown.Location = new System.Drawing.Point(425, 183);
             this.maxDiscountNumericUpDown.Name = "maxDiscountNumericUpDown";
             this.maxDiscountNumericUpDown.Size = new System.Drawing.Size(121, 20);
             this.maxDiscountNumericUpDown.TabIndex = 10;
@@ -320,7 +341,7 @@
             // manufacturerIdLabel
             // 
             manufacturerIdLabel.AutoSize = true;
-            manufacturerIdLabel.Location = new System.Drawing.Point(263, 197);
+            manufacturerIdLabel.Location = new System.Drawing.Point(309, 212);
             manufacturerIdLabel.Name = "manufacturerIdLabel";
             manufacturerIdLabel.Size = new System.Drawing.Size(85, 13);
             manufacturerIdLabel.TabIndex = 11;
@@ -328,12 +349,11 @@
             // 
             // manufacturerIdComboBox
             // 
-            this.manufacturerIdComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "ManufacturerId", true));
             this.manufacturerIdComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productBindingSource, "ManufacturerId", true));
             this.manufacturerIdComboBox.DataSource = this.manufacturerBindingSource;
             this.manufacturerIdComboBox.DisplayMember = "ManufacturerName";
             this.manufacturerIdComboBox.FormattingEnabled = true;
-            this.manufacturerIdComboBox.Location = new System.Drawing.Point(379, 194);
+            this.manufacturerIdComboBox.Location = new System.Drawing.Point(425, 209);
             this.manufacturerIdComboBox.Name = "manufacturerIdComboBox";
             this.manufacturerIdComboBox.Size = new System.Drawing.Size(121, 21);
             this.manufacturerIdComboBox.TabIndex = 12;
@@ -342,7 +362,7 @@
             // supplierIdLabel
             // 
             supplierIdLabel.AutoSize = true;
-            supplierIdLabel.Location = new System.Drawing.Point(263, 224);
+            supplierIdLabel.Location = new System.Drawing.Point(309, 239);
             supplierIdLabel.Name = "supplierIdLabel";
             supplierIdLabel.Size = new System.Drawing.Size(60, 13);
             supplierIdLabel.TabIndex = 13;
@@ -350,12 +370,11 @@
             // 
             // supplierIdComboBox
             // 
-            this.supplierIdComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "SupplierId", true));
             this.supplierIdComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productBindingSource, "SupplierId", true));
             this.supplierIdComboBox.DataSource = this.supplierBindingSource;
             this.supplierIdComboBox.DisplayMember = "SupplierName";
             this.supplierIdComboBox.FormattingEnabled = true;
-            this.supplierIdComboBox.Location = new System.Drawing.Point(379, 221);
+            this.supplierIdComboBox.Location = new System.Drawing.Point(425, 236);
             this.supplierIdComboBox.Name = "supplierIdComboBox";
             this.supplierIdComboBox.Size = new System.Drawing.Size(121, 21);
             this.supplierIdComboBox.TabIndex = 14;
@@ -364,7 +383,7 @@
             // categoryLabel
             // 
             categoryLabel.AutoSize = true;
-            categoryLabel.Location = new System.Drawing.Point(263, 251);
+            categoryLabel.Location = new System.Drawing.Point(309, 266);
             categoryLabel.Name = "categoryLabel";
             categoryLabel.Size = new System.Drawing.Size(52, 13);
             categoryLabel.TabIndex = 15;
@@ -372,22 +391,20 @@
             // 
             // categoryComboBox
             // 
-            this.categoryComboBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "Category", true));
+            this.categoryComboBox.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.productBindingSource, "Category", true));
+            this.categoryComboBox.DataSource = this.categoriesBindingSource;
+            this.categoryComboBox.DisplayMember = "CategoryName";
             this.categoryComboBox.FormattingEnabled = true;
-            this.categoryComboBox.Items.AddRange(new object[] {
-            "Школьные принадлежности",
-            "Для офиса",
-            "Бумага офисная",
-            "Тетради школьные"});
-            this.categoryComboBox.Location = new System.Drawing.Point(379, 248);
+            this.categoryComboBox.Location = new System.Drawing.Point(425, 263);
             this.categoryComboBox.Name = "categoryComboBox";
             this.categoryComboBox.Size = new System.Drawing.Size(121, 21);
             this.categoryComboBox.TabIndex = 16;
+            this.categoryComboBox.ValueMember = "IdCategory";
             // 
             // realDiscountLabel
             // 
             realDiscountLabel.AutoSize = true;
-            realDiscountLabel.Location = new System.Drawing.Point(263, 275);
+            realDiscountLabel.Location = new System.Drawing.Point(309, 290);
             realDiscountLabel.Name = "realDiscountLabel";
             realDiscountLabel.Size = new System.Drawing.Size(77, 13);
             realDiscountLabel.TabIndex = 17;
@@ -396,7 +413,7 @@
             // realDiscountNumericUpDown
             // 
             this.realDiscountNumericUpDown.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.productBindingSource, "RealDiscount", true));
-            this.realDiscountNumericUpDown.Location = new System.Drawing.Point(379, 275);
+            this.realDiscountNumericUpDown.Location = new System.Drawing.Point(425, 290);
             this.realDiscountNumericUpDown.Name = "realDiscountNumericUpDown";
             this.realDiscountNumericUpDown.Size = new System.Drawing.Size(121, 20);
             this.realDiscountNumericUpDown.TabIndex = 18;
@@ -404,7 +421,7 @@
             // stockLabel
             // 
             stockLabel.AutoSize = true;
-            stockLabel.Location = new System.Drawing.Point(263, 301);
+            stockLabel.Location = new System.Drawing.Point(309, 316);
             stockLabel.Name = "stockLabel";
             stockLabel.Size = new System.Drawing.Size(38, 13);
             stockLabel.TabIndex = 19;
@@ -413,12 +430,7 @@
             // stockNumericUpDown
             // 
             this.stockNumericUpDown.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.productBindingSource, "Stock", true));
-            this.stockNumericUpDown.Location = new System.Drawing.Point(379, 301);
-            this.stockNumericUpDown.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
+            this.stockNumericUpDown.Location = new System.Drawing.Point(425, 316);
             this.stockNumericUpDown.Name = "stockNumericUpDown";
             this.stockNumericUpDown.Size = new System.Drawing.Size(121, 20);
             this.stockNumericUpDown.TabIndex = 20;
@@ -426,7 +438,7 @@
             // descriptionLabel
             // 
             descriptionLabel.AutoSize = true;
-            descriptionLabel.Location = new System.Drawing.Point(263, 330);
+            descriptionLabel.Location = new System.Drawing.Point(309, 345);
             descriptionLabel.Name = "descriptionLabel";
             descriptionLabel.Size = new System.Drawing.Size(63, 13);
             descriptionLabel.TabIndex = 21;
@@ -435,7 +447,7 @@
             // descriptionTextBox
             // 
             this.descriptionTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "Description", true));
-            this.descriptionTextBox.Location = new System.Drawing.Point(379, 327);
+            this.descriptionTextBox.Location = new System.Drawing.Point(425, 342);
             this.descriptionTextBox.Name = "descriptionTextBox";
             this.descriptionTextBox.Size = new System.Drawing.Size(121, 20);
             this.descriptionTextBox.TabIndex = 22;
@@ -443,7 +455,7 @@
             // photoLabel
             // 
             photoLabel.AutoSize = true;
-            photoLabel.Location = new System.Drawing.Point(263, 356);
+            photoLabel.Location = new System.Drawing.Point(309, 371);
             photoLabel.Name = "photoLabel";
             photoLabel.Size = new System.Drawing.Size(38, 13);
             photoLabel.TabIndex = 23;
@@ -452,37 +464,15 @@
             // photoTextBox
             // 
             this.photoTextBox.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.productBindingSource, "Photo", true));
-            this.photoTextBox.Location = new System.Drawing.Point(379, 353);
+            this.photoTextBox.Location = new System.Drawing.Point(425, 368);
             this.photoTextBox.Name = "photoTextBox";
             this.photoTextBox.Size = new System.Drawing.Size(121, 20);
             this.photoTextBox.TabIndex = 24;
             // 
-            // priceLabel
-            // 
-            priceLabel.AutoSize = true;
-            priceLabel.Location = new System.Drawing.Point(314, 145);
-            priceLabel.Name = "priceLabel";
-            priceLabel.Size = new System.Drawing.Size(34, 13);
-            priceLabel.TabIndex = 24;
-            priceLabel.Text = "Price:";
-            // 
-            // priceNumericUpDown
-            // 
-            this.priceNumericUpDown.DataBindings.Add(new System.Windows.Forms.Binding("Value", this.productBindingSource, "Price", true));
-            this.priceNumericUpDown.Location = new System.Drawing.Point(379, 143);
-            this.priceNumericUpDown.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.priceNumericUpDown.Name = "priceNumericUpDown";
-            this.priceNumericUpDown.Size = new System.Drawing.Size(120, 20);
-            this.priceNumericUpDown.TabIndex = 25;
-            // 
             // manufacturerBindingSource
             // 
             this.manufacturerBindingSource.DataMember = "Manufacturer";
-            this.manufacturerBindingSource.DataSource = this.writeEraseDataSet;
+            this.manufacturerBindingSource.DataSource = this.writeEraseDataSet1;
             // 
             // manufacturerTableAdapter
             // 
@@ -491,25 +481,34 @@
             // supplierBindingSource
             // 
             this.supplierBindingSource.DataMember = "Supplier";
-            this.supplierBindingSource.DataSource = this.writeEraseDataSet;
+            this.supplierBindingSource.DataSource = this.writeEraseDataSet1;
             // 
             // supplierTableAdapter
             // 
             this.supplierTableAdapter.ClearBeforeFill = true;
             // 
-            // CreateUpdateForm
+            // categoriesBindingSource
+            // 
+            this.categoriesBindingSource.DataMember = "Categories";
+            this.categoriesBindingSource.DataSource = this.writeEraseDataSet1;
+            // 
+            // categoriesTableAdapter
+            // 
+            this.categoriesTableAdapter.ClearBeforeFill = true;
+            // 
+            // CreateF
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(priceLabel);
-            this.Controls.Add(this.priceNumericUpDown);
+            this.ClientSize = new System.Drawing.Size(800, 464);
             this.Controls.Add(skuLabel);
             this.Controls.Add(this.skuTextBox);
             this.Controls.Add(productNameLabel);
             this.Controls.Add(this.productNameTextBox);
             this.Controls.Add(unitOfMeasurementLabel);
             this.Controls.Add(this.unitOfMeasurementTextBox);
+            this.Controls.Add(priceLabel);
+            this.Controls.Add(this.priceNumericUpDown);
             this.Controls.Add(maxDiscountLabel);
             this.Controls.Add(this.maxDiscountNumericUpDown);
             this.Controls.Add(manufacturerIdLabel);
@@ -527,20 +526,21 @@
             this.Controls.Add(photoLabel);
             this.Controls.Add(this.photoTextBox);
             this.Controls.Add(this.productBindingNavigator);
-            this.Name = "CreateUpdateForm";
-            this.Text = "CreateUpdateForm";
-            this.Load += new System.EventHandler(this.CreateUpdateForm_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.writeEraseDataSet)).EndInit();
+            this.Name = "CreateF";
+            this.Text = "CreateF";
+            this.Load += new System.EventHandler(this.CreateF_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.writeEraseDataSet1)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.productBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.productBindingNavigator)).EndInit();
             this.productBindingNavigator.ResumeLayout(false);
             this.productBindingNavigator.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.priceNumericUpDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.maxDiscountNumericUpDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.realDiscountNumericUpDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.stockNumericUpDown)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.priceNumericUpDown)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.manufacturerBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.supplierBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.categoriesBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -548,10 +548,10 @@
 
         #endregion
 
-        private WriteEraseDataSet writeEraseDataSet;
+        private WriteEraseDataSet1 writeEraseDataSet1;
         private System.Windows.Forms.BindingSource productBindingSource;
-        private WriteEraseDataSetTableAdapters.ProductTableAdapter productTableAdapter;
-        private WriteEraseDataSetTableAdapters.TableAdapterManager tableAdapterManager;
+        private WriteEraseDataSet1TableAdapters.ProductTableAdapter productTableAdapter;
+        private WriteEraseDataSet1TableAdapters.TableAdapterManager tableAdapterManager;
         private System.Windows.Forms.BindingNavigator productBindingNavigator;
         private System.Windows.Forms.ToolStripButton bindingNavigatorAddNewItem;
         private System.Windows.Forms.ToolStripLabel bindingNavigatorCountItem;
@@ -568,6 +568,7 @@
         private System.Windows.Forms.TextBox skuTextBox;
         private System.Windows.Forms.TextBox productNameTextBox;
         private System.Windows.Forms.TextBox unitOfMeasurementTextBox;
+        private System.Windows.Forms.NumericUpDown priceNumericUpDown;
         private System.Windows.Forms.NumericUpDown maxDiscountNumericUpDown;
         private System.Windows.Forms.ComboBox manufacturerIdComboBox;
         private System.Windows.Forms.ComboBox supplierIdComboBox;
@@ -576,10 +577,11 @@
         private System.Windows.Forms.NumericUpDown stockNumericUpDown;
         private System.Windows.Forms.TextBox descriptionTextBox;
         private System.Windows.Forms.TextBox photoTextBox;
-        private WriteEraseDataSetTableAdapters.ManufacturerTableAdapter manufacturerTableAdapter;
-        private System.Windows.Forms.NumericUpDown priceNumericUpDown;
+        private WriteEraseDataSet1TableAdapters.ManufacturerTableAdapter manufacturerTableAdapter;
         private System.Windows.Forms.BindingSource manufacturerBindingSource;
-        private WriteEraseDataSetTableAdapters.SupplierTableAdapter supplierTableAdapter;
+        private WriteEraseDataSet1TableAdapters.SupplierTableAdapter supplierTableAdapter;
         private System.Windows.Forms.BindingSource supplierBindingSource;
+        private WriteEraseDataSet1TableAdapters.CategoriesTableAdapter categoriesTableAdapter;
+        private System.Windows.Forms.BindingSource categoriesBindingSource;
     }
 }
